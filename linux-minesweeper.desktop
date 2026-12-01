@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Minesweeper
-Comment=Avoid the mines and clear the minefield
+Name=扫雷
+Comment=避开地雷并清除雷区
 Exec=MineSweeper
 Icon=MineSweeper
 Terminal=false
