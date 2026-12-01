@@ -15,15 +15,16 @@ StatisticsDialog::StatisticsDialog(const QString &currentDifficultyId,
                                    QWidget *parent)
     : QDialog(parent)
 {
-    setWindowTitle(tr("Statistics"));
+    setWindowTitle(tr("扫雷统计数据"));
+    setMinimumWidth(350);
 
     auto *v = new QVBoxLayout(this);
 
     m_combo = new QComboBox;
-    m_combo->addItem(tr("Beginner"), Difficulties::Beginner.id);
-    m_combo->addItem(tr("Intermediate"), Difficulties::Intermediate.id);
-    m_combo->addItem(tr("Advanced"), Difficulties::Advanced.id);
-    m_combo->addItem(tr("Bosnia"), Difficulties::Bosnia.id);
+    m_combo->addItem(tr("初级"), Difficulties::Beginner.id);
+    m_combo->addItem(tr("中级"), Difficulties::Intermediate.id);
+    m_combo->addItem(tr("高级"), Difficulties::Advanced.id);
+    m_combo->addItem(tr("波斯尼亚"), Difficulties::Bosnia.id);
     const int idx = m_combo->findData(currentDifficultyId);
     m_combo->setCurrentIndex(qMax(0, idx));   // custom games map to Beginner
     connect(m_combo, &QComboBox::currentIndexChanged,
@@ -32,10 +33,10 @@ StatisticsDialog::StatisticsDialog(const QString &currentDifficultyId,
 
     auto *form = new QFormLayout;
     const char *captions[6] = {
-        QT_TR_NOOP("Games played:"),   QT_TR_NOOP("Games won:"),
-        QT_TR_NOOP("Win percentage:"), QT_TR_NOOP("Best time:"),
-        QT_TR_NOOP("Longest winning streak:"),
-        QT_TR_NOOP("Longest losing streak:"),
+        QT_TR_NOOP("已玩游戏:"),   QT_TR_NOOP("已胜游戏:"),
+        QT_TR_NOOP("获胜率:"),     QT_TR_NOOP("最佳时间:"),
+        QT_TR_NOOP("最多连胜:"),
+        QT_TR_NOOP("最多连败:"),
     };
     for (int i = 0; i < 6; ++i) {
         m_values[i] = new QLabel;
@@ -44,12 +45,12 @@ StatisticsDialog::StatisticsDialog(const QString &currentDifficultyId,
     v->addLayout(form);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Close);
-    auto *reset = buttons->addButton(tr("Reset"),
+    auto *reset = buttons->addButton(tr("重置"),
                                      QDialogButtonBox::DestructiveRole);
     connect(reset, &QPushButton::clicked, this, [this] {
         const auto answer = QMessageBox::question(
-            this, tr("Reset Statistics"),
-            tr("Erase all saved statistics for every difficulty?"));
+            this, tr("重置统计数据"),
+            tr("您想将所有统计数据重置为零吗?"));
         if (answer == QMessageBox::Yes) {
             Stats::reset();
             refresh();
@@ -70,7 +71,7 @@ void StatisticsDialog::refresh()
                              ? QStringLiteral("%1%").arg(d.won * 100 / d.played)
                              : tr("N/A"));
     m_values[3]->setText(d.bestTime > 0
-                             ? tr("%1 seconds").arg(d.bestTime)
+                             ? tr("%1 秒").arg(d.bestTime)
                              : tr("N/A"));
     m_values[4]->setText(QString::number(d.bestWinStreak));
     m_values[5]->setText(QString::number(d.worstLossStreak));

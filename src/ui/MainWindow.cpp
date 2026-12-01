@@ -26,7 +26,7 @@
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
-    setWindowTitle(tr("Minesweeper"));
+    setWindowTitle(tr("扫雷"));
 
     m_board = new Board(this);
     m_timer = new QTimer(this);
@@ -131,23 +131,23 @@ void MainWindow::resizeToDefault()
 
 void MainWindow::buildMenus()
 {
-    QMenu *game = menuBar()->addMenu(tr("游戏 (&G)"));
-    game->addAction(tr("新游戏 (&N)"), QKeySequence(Qt::Key_F2),
+    QMenu *game = menuBar()->addMenu(tr("游戏(&G)"));
+    game->addAction(tr("新游戏(&N)"), QKeySequence(Qt::Key_F2),
                     this, &MainWindow::newGame);
     game->addSeparator();
-    game->addAction(tr("统计 (&S)"), QKeySequence(Qt::Key_F4),
+    game->addAction(tr("统计(&S)"), QKeySequence(Qt::Key_F4),
                     this, &MainWindow::showStatistics);
-    game->addAction(tr("选项 (&O)"), QKeySequence(Qt::Key_F5),
+    game->addAction(tr("选项(&O)"), QKeySequence(Qt::Key_F5),
                     this, &MainWindow::showOptions);
-    game->addAction(tr("更改外观 (&C)"), QKeySequence(Qt::Key_F7),
+    game->addAction(tr("更改外观(&C)"), QKeySequence(Qt::Key_F7),
                     this, &MainWindow::showAppearance);
     game->addSeparator();
-    game->addAction(tr("退出 (&E)"), this, &MainWindow::close);
+    game->addAction(tr("退出(&E)"), this, &MainWindow::close);
 
-    QMenu *help = menuBar()->addMenu(tr("帮助 (&H)"));
-    help->addAction(tr("查看帮助 (&V)"), QKeySequence(Qt::Key_F1),
+    QMenu *help = menuBar()->addMenu(tr("帮助(&H)"));
+    help->addAction(tr("查看帮助(&V)"), QKeySequence(Qt::Key_F1),
                     this, &MainWindow::showHelp);
-    help->addAction(tr("关于扫雷 (&A)"), this, &MainWindow::showAbout);
+    help->addAction(tr("关于扫雷(&A)"), this, &MainWindow::showAbout);
 }
 
 void MainWindow::buildCentral()
@@ -390,19 +390,25 @@ void MainWindow::showAbout()
 
     auto *descLabel = new QLabel(
         tr("清除雷区，不要引爆任何隐藏的地雷。"
-           "Left-click a square to uncover it, right-click to flag a mine."));
+           "左键单击一个方块将其挖掘，右键单击以标记地雷。"));
     descLabel->setWordWrap(true);
     descLabel->setFixedWidth(kTextWidth);
     descLabel->setAlignment(Qt::AlignTop | Qt::AlignLeft);
     descLabel->setContentsMargins(4, 4, 4, 4);
 
+    auto *cnLabel = new QLabel(
+        tr("本项目是基于 actuallyaridan/linux-minesweeper 的汉化版本。"
+           "汉化 ByToad114514，汉化项目地址 AeroShellCN/linux-minesweeper"));
+    cnLabel->setWordWrap(true);
+    cnLabel->setFixedWidth(kTextWidth);
+    cnLabel->setAlignment(Qt::AlignTop | Qt::AlignLeft);
+    cnLabel->setContentsMargins(4, 4, 4, 4);
+
     auto *creditsLabel = new QLabel(
-        tr("Recreated in Linux with Qt6, using the original Windows 7 artwork, "
-           "animations and sounds, extracted from the game's own executable "
-           "and DLL (frame backdrop via the Lmy0217/Minesweeper project). Best "
-           "enjoyed with AeroThemePlasma. Any Microsoft branding is used "
-           "solely for referential use only, and does not aim to usurp "
-           "copyrights from Microsoft."));
+        tr("使用 Qt6 在 Linux 上复刻，采用从游戏自身可执行文件和 DLL 中提取的 Windows 7 "
+           "原版图形、动画和声音（框架背景来自 Lmy0217/Minesweeper 项目）。"
+           "搭配 AeroThemePlasma 使用效果最佳。"
+           "任何 Microsoft 品牌仅用于参考，无意侵犯 Microsoft 的版权。"));
     creditsLabel->setWordWrap(true);
     creditsLabel->setFixedWidth(kTextWidth);
     creditsLabel->setAlignment(Qt::AlignTop | Qt::AlignLeft);
@@ -423,6 +429,7 @@ void MainWindow::showAbout()
     mainLayout->addLayout(topLayout);
     mainLayout->addWidget(sep);
     mainLayout->addWidget(descLabel);
+    mainLayout->addWidget(cnLabel);
     mainLayout->addWidget(creditsLabel);
     mainLayout->addSpacing(4);
     mainLayout->addLayout(btnLayout);

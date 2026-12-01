@@ -111,7 +111,7 @@ AppearanceDialog::AppearanceDialog(Theme::BoardStyle board,
                                    Theme::GameStyle game, QWidget *parent)
     : QDialog(parent), m_board(board), m_game(game)
 {
-    setWindowTitle(tr("Change Appearance"));
+    setWindowTitle(tr("更改外观"));
     setMinimumWidth(440);   // the original's roomy proportions
 
     auto *v = new QVBoxLayout(this);
@@ -148,18 +148,18 @@ AppearanceDialog::AppearanceDialog(Theme::BoardStyle board,
         v->addWidget(box);
     };
 
-    group(tr("Select Game Style"),
-          {{QStringLiteral(":/assets/thumbMines.png"), tr("Minesweeper")},
-           {QStringLiteral(":/assets/thumbFlowers.png"), tr("Flower Garden")}},
+    group(tr("选择游戏样式"),
+          {{QStringLiteral(":/assets/thumbMines.png"), tr("扫雷")},
+           {QStringLiteral(":/assets/thumbFlowers.png"), tr("花园")}},
           game == Theme::GameStyle::Flowers ? 1 : 0,
           [this](int i) {
               m_game = i == 1 ? Theme::GameStyle::Flowers
                               : Theme::GameStyle::Mines;
           });
 
-    group(tr("Select Board"),
-          {{QStringLiteral(":/assets/thumbBlue.png"), tr("Silver and Blue")},
-           {QStringLiteral(":/assets/thumbGreen.png"), tr("Green")}},
+    group(tr("选择棋盘"),
+          {{QStringLiteral(":/assets/thumbBlue.png"), tr("银色和蓝色")},
+           {QStringLiteral(":/assets/thumbGreen.png"), tr("绿色")}},
           board == Theme::BoardStyle::Green ? 1 : 0,
           [this](int i) {
               m_board = i == 1 ? Theme::BoardStyle::Green
@@ -169,9 +169,9 @@ AppearanceDialog::AppearanceDialog(Theme::BoardStyle board,
     // The original's randomize option; not wired up, shown disabled like
     // the other unimplemented toggles in Options.
     auto *randomize =
-        new QCheckBox(tr("Randomly choose game style and board"));
+        new QCheckBox(tr("随机选择游戏样式和棋盘"));
     randomize->setEnabled(false);
-    randomize->setToolTip(tr("Not implemented"));
+    randomize->setToolTip(tr("此功能没做完"));
     v->addWidget(randomize);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok

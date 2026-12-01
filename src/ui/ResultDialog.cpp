@@ -10,7 +10,7 @@ ResultDialog::ResultDialog(bool won, int seconds, bool record,
                            const Stats::Data *stats, QWidget *parent)
     : QDialog(parent)
 {
-    setWindowTitle(won ? tr("Game Won") : tr("Game Lost"));
+    setWindowTitle(won ? tr("游戏胜利") : tr("游戏失败"));
     setMinimumWidth(420);   // Windows 7's roomy proportions
 
     auto *v = new QVBoxLayout(this);
@@ -18,25 +18,25 @@ ResultDialog::ResultDialog(bool won, int seconds, bool record,
     v->setSpacing(10);
 
     auto *message = new QLabel(
-        won ? tr("Congratulations, you won the game!")
-            : tr("Sorry, you lost this game. Better luck next time!"));
+        won ? tr("恭喜，您赢了！")
+            : tr("不好意思，您输了，下次好运！"));
     message->setAlignment(Qt::AlignHCenter);
     v->addWidget(message);
 
-    QString time = tr("Time: %1 seconds").arg(seconds);
+    QString time = tr("时间: %1 秒").arg(seconds);
     if (won && record)
-        time += QLatin1Char('\n') + tr("A new record!");
+        time += QLatin1Char('\n') + tr("新纪录！");
     v->addWidget(new QLabel(time));
 
     if (stats) {
         v->addSpacing(8);
         auto *grid = new QGridLayout;
         grid->setHorizontalSpacing(40);
-        grid->addWidget(new QLabel(tr("Games played: %1").arg(stats->played)),
+        grid->addWidget(new QLabel(tr("已玩游戏: %1").arg(stats->played)),
                         0, 0);
-        grid->addWidget(new QLabel(tr("Games won: %1").arg(stats->won)), 1, 0);
+        grid->addWidget(new QLabel(tr("已胜游戏: %1").arg(stats->won)), 1, 0);
         const int pct = stats->played > 0 ? stats->won * 100 / stats->played : 0;
-        grid->addWidget(new QLabel(tr("Percentage: %1%").arg(pct)), 0, 1, 2, 1,
+        grid->addWidget(new QLabel(tr("百分比: %1%").arg(pct)), 0, 1, 2, 1,
                         Qt::AlignVCenter);
         grid->setColumnStretch(2, 1);
         v->addLayout(grid);
@@ -45,7 +45,7 @@ ResultDialog::ResultDialog(bool won, int seconds, bool record,
     auto *link = new QLabel(QStringLiteral(
         "<a href=\"https://github.com/actuallyaridan/linux-minesweeper"
         "#part-of-the-wsl-windows-alike-software-for-linux-series\">%1</a>")
-        .arg(tr("Get More Games Online")));
+        .arg(tr("联机获取更多游戏")));
     link->setOpenExternalLinks(true);
     link->setAlignment(Qt::AlignHCenter);
     v->addWidget(link);
@@ -62,10 +62,10 @@ ResultDialog::ResultDialog(bool won, int seconds, bool record,
         });
         row->addWidget(b);
     };
-    addChoice(tr("Exit"), Choice::Exit);
+    addChoice(tr("退出"), Choice::Exit);
     if (!won)
-        addChoice(tr("Restart this game"), Choice::Restart);
-    addChoice(tr("Play again"), Choice::PlayAgain, true);
+        addChoice(tr("重新开始这个游戏"), Choice::Restart);
+    addChoice(tr("再玩一局"), Choice::PlayAgain, true);
     v->addSpacing(4);
     v->addLayout(row);
 

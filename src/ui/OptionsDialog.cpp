@@ -37,7 +37,7 @@ QCheckBox *stubCheckBox(const QString &text)
 {
     auto *box = new QCheckBox(text);
     box->setEnabled(false);
-    box->setToolTip(QObject::tr("Not implemented"));
+    box->setToolTip(QObject::tr("此功能没做完"));
     return box;
 }
 
@@ -105,8 +105,8 @@ OptionsDialog::OptionsDialog(const Difficulty &current, bool questionMarks,
     m_sounds->setChecked(sounds);
     checks->addWidget(m_sounds);
     checks->addWidget(stubCheckBox(tr("显示提示")));
-    checks->addWidget(stubCheckBox(tr("总是从保存的游戏继续")));
-    checks->addWidget(stubCheckBox(tr("退出时总是保存游戏")));
+    checks->addWidget(stubCheckBox(tr("始终继续保存的游戏")));
+    checks->addWidget(stubCheckBox(tr("退出时始终保存游戏")));
     m_questionMarks = new QCheckBox(
         tr("允许问号(双击右键)(&Q)"));
     m_questionMarks->setChecked(questionMarks);
