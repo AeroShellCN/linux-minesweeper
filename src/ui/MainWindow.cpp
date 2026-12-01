@@ -131,23 +131,23 @@ void MainWindow::resizeToDefault()
 
 void MainWindow::buildMenus()
 {
-    QMenu *game = menuBar()->addMenu(tr("&Game"));
-    game->addAction(tr("&New Game"), QKeySequence(Qt::Key_F2),
+    QMenu *game = menuBar()->addMenu(tr("游戏 (&G)"));
+    game->addAction(tr("新游戏 (&N)"), QKeySequence(Qt::Key_F2),
                     this, &MainWindow::newGame);
     game->addSeparator();
-    game->addAction(tr("&Statistics"), QKeySequence(Qt::Key_F4),
+    game->addAction(tr("统计 (&S)"), QKeySequence(Qt::Key_F4),
                     this, &MainWindow::showStatistics);
-    game->addAction(tr("&Options"), QKeySequence(Qt::Key_F5),
+    game->addAction(tr("选项 (&O)"), QKeySequence(Qt::Key_F5),
                     this, &MainWindow::showOptions);
-    game->addAction(tr("&Change Appearance"), QKeySequence(Qt::Key_F7),
+    game->addAction(tr("更改外观 (&C)"), QKeySequence(Qt::Key_F7),
                     this, &MainWindow::showAppearance);
     game->addSeparator();
-    game->addAction(tr("E&xit"), this, &MainWindow::close);
+    game->addAction(tr("退出 (&E)"), this, &MainWindow::close);
 
-    QMenu *help = menuBar()->addMenu(tr("&Help"));
-    help->addAction(tr("&View Help"), QKeySequence(Qt::Key_F1),
+    QMenu *help = menuBar()->addMenu(tr("帮助 (&H)"));
+    help->addAction(tr("查看帮助 (&V)"), QKeySequence(Qt::Key_F1),
                     this, &MainWindow::showHelp);
-    help->addAction(tr("&About Minesweeper"), this, &MainWindow::showAbout);
+    help->addAction(tr("关于扫雷 (&A)"), this, &MainWindow::showAbout);
 }
 
 void MainWindow::buildCentral()
@@ -355,7 +355,7 @@ void MainWindow::showHelp()
 void MainWindow::showAbout()
 {
     QDialog dlg(this);
-    dlg.setWindowTitle(tr("About Minesweeper"));
+    dlg.setWindowTitle(tr("关于扫雷"));
     dlg.setWindowFlags(dlg.windowFlags() & ~Qt::WindowContextHelpButtonHint);
     // The dialog fits itself to its content (SetFixedSize below), so the
     // width is pinned by capping the wrapped paragraphs rather than the
@@ -368,9 +368,9 @@ void MainWindow::showAbout()
     iconLabel->setPixmap(windowIcon().pixmap(64, 64));
     iconLabel->setAlignment(Qt::AlignCenter);
 
-    auto *nameLabel = new QLabel(tr("Minesweeper"));
+    auto *nameLabel = new QLabel(tr("扫雷"));
     auto *companyLabel = new QLabel(QStringLiteral("@actuallyaridan"));
-    auto *versionLabel = new QLabel(tr("Version: 2.0.1"));
+    auto *versionLabel = new QLabel(tr("版本: 2.0.1"));
 
     auto *infoLayout = new QVBoxLayout;
     infoLayout->addWidget(nameLabel);
@@ -389,7 +389,7 @@ void MainWindow::showAbout()
     sep->setFrameShadow(QFrame::Sunken);
 
     auto *descLabel = new QLabel(
-        tr("Clear the minefield without detonating any of the hidden mines. "
+        tr("清除雷区，不要引爆任何隐藏的地雷。"
            "Left-click a square to uncover it, right-click to flag a mine."));
     descLabel->setWordWrap(true);
     descLabel->setFixedWidth(kTextWidth);

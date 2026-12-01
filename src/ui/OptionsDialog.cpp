@@ -22,8 +22,8 @@ QWidget *presetRow(QRadioButton *radio, const Difficulty &d)
     v->setContentsMargins(0, 0, 0, 6);
     v->setSpacing(1);
     v->addWidget(radio);
-    for (const QString &text : {QObject::tr("%1 mines").arg(d.mines),
-                                QObject::tr("%1 x %2 tile grid")
+    for (const QString &text : {QObject::tr("%1 个雷").arg(d.mines),
+                                QObject::tr("%1 x %2 平铺网格")
                                     .arg(d.cols).arg(d.rows)}) {
         auto *desc = new QLabel(text);
         desc->setStyleSheet("color: #666666;");
@@ -47,20 +47,20 @@ OptionsDialog::OptionsDialog(const Difficulty &current, bool questionMarks,
                              bool sounds, bool animations, QWidget *parent)
     : QDialog(parent)
 {
-    setWindowTitle(tr("Options"));
+    setWindowTitle(tr("选项"));
     setMinimumWidth(400);   // Windows 7's roomy proportions
 
     auto *v = new QVBoxLayout(this);
 
-    auto *group = new QGroupBox(tr("Difficulty"));
+    auto *group = new QGroupBox(tr("难度"));
     auto *columns = new QHBoxLayout(group);
     columns->setSpacing(24);
 
-    m_beginner = new QRadioButton(tr("&Beginner"));
-    m_intermediate = new QRadioButton(tr("&Intermediate"));
-    m_advanced = new QRadioButton(tr("&Advanced"));
-    m_bosnia = new QRadioButton(tr("Bo&snia"));
-    m_custom = new QRadioButton(tr("&Custom"));
+    m_beginner = new QRadioButton(tr("初级(&B)"));
+    m_intermediate = new QRadioButton(tr("中级(&I)"));
+    m_advanced = new QRadioButton(tr("高级(&A)"));
+    m_bosnia = new QRadioButton(tr("波斯尼亚(&S)"));
+    m_custom = new QRadioButton(tr("自定义(&C)"));
     auto *radios = new QButtonGroup(this);
     for (auto *r : {m_beginner, m_intermediate, m_advanced, m_bosnia, m_custom})
         radios->addButton(r);
@@ -86,9 +86,9 @@ OptionsDialog::OptionsDialog(const Difficulty &current, bool questionMarks,
     m_cols->setRange(9, 30);
     m_mines = new QSpinBox;
     m_mines->setRange(10, 668);
-    form->addRow(tr("Height (9-24):"), m_rows);
-    form->addRow(tr("Width (9-30):"), m_cols);
-    form->addRow(tr("Mines (10-668):"), m_mines);
+    form->addRow(tr("高度 (9-24):"), m_rows);
+    form->addRow(tr("宽度 (9-30):"), m_cols);
+    form->addRow(tr("雷数 (10-668):"), m_mines);
     right->addLayout(form);
     right->addStretch(1);
     columns->addLayout(right);
@@ -98,17 +98,17 @@ OptionsDialog::OptionsDialog(const Difficulty &current, bool questionMarks,
     // breathing room above and below, with normal spacing between rows.
     auto *checks = new QVBoxLayout;
     checks->setContentsMargins(10, 10, 0, 10);
-    m_animations = new QCheckBox(tr("&Display animations"));
+    m_animations = new QCheckBox(tr("显示动画(&D)"));
     m_animations->setChecked(animations);
     checks->addWidget(m_animations);
-    m_sounds = new QCheckBox(tr("&Play sounds"));
+    m_sounds = new QCheckBox(tr("播放声音(&P)"));
     m_sounds->setChecked(sounds);
     checks->addWidget(m_sounds);
-    checks->addWidget(stubCheckBox(tr("Show tips")));
-    checks->addWidget(stubCheckBox(tr("Always continue saved game")));
-    checks->addWidget(stubCheckBox(tr("Always save game on exit")));
+    checks->addWidget(stubCheckBox(tr("显示提示")));
+    checks->addWidget(stubCheckBox(tr("总是从保存的游戏继续")));
+    checks->addWidget(stubCheckBox(tr("退出时总是保存游戏")));
     m_questionMarks = new QCheckBox(
-        tr("Allow &question marks (on double right-click)"));
+        tr("允许问号(双击右键)(&Q)"));
     m_questionMarks->setChecked(questionMarks);
     checks->addWidget(m_questionMarks);
     v->addLayout(checks);
