@@ -76,7 +76,7 @@ cmake --build build -j
 
 ## WSL（Windows-alike Software for Linux，类 Windows 软件 for Linux）系列的一部分
 
-要不要也看看其他项目？
+来自原作者 actuallvaridan 的推荐，要不要也看看？
 
 - [Linux 设备管理器](https://github.com/actuallyaridan/linux-devmgmt)
 - [Linux 控制面板](https://github.com/actuallyaridan/linux-control)
