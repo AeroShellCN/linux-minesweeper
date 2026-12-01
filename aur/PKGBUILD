@@ -1,16 +1,17 @@
 # Maintainer: actuallyaridan <https://github.com/actuallyaridan>
+# Contributor: Toad114514 <https://github.com/Toad114514>
 #
 # This is the source of truth for the AUR package. On release,
 # .github/workflows/release.yml injects the real pkgver and sha256sums,
 # generates .SRCINFO, and pushes both to the AUR. The two values below are
 # placeholders; everything else is used verbatim.
 
-pkgname=linux-minesweeper
+pkgname=linux-minesweeper-cn
 pkgver=0.0.0
 pkgrel=1
-pkgdesc="A faithful recreation of the Windows 7 Minesweeper"
+pkgdesc="Windows 7 扫雷游戏的怀旧再现 (汉化版本)"
 arch=('x86_64' 'aarch64')
-url="https://github.com/actuallyaridan/linux-minesweeper"
+url="https://github.com/AeroShellCN/linux-minesweeper"
 license=('GPL-3.0-only')
 depends=('qt6-base' 'qt6-multimedia')
 makedepends=('cmake' 'ninja')
